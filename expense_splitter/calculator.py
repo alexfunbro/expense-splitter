@@ -1,35 +1,15 @@
 from .models import Expense
+from .split_strategies import get_strategy
 
 
-def validate_split(expense: Expense):
-    if expense.mode == "equal":
-        if len(expense.participants) == 0:
-            raise ValueError("no participants")
-    elif expense.mode == "percent":
-        if sum(expense.weights.values()) != 100:
-            raise ValueError("percentages must add up to 100")
-    elif expense.mode == "shares":
-        if sum(expense.weights.values()) <= 0:
-            raise ValueError("shares must be positive")
-    else:
-        raise ValueError("unknown mode " + expense.mode)
+def validate_split(expense: Expense) -> None:
+    get_strategy(expense.mode).validate(expense)
 
 
-def split_expense(expense: Expense):
-    validate_split(expense)
-    result = {}
-    if expense.mode == "equal":
-        part = round(expense.amount / len(expense.participants), 2)
-        for p in expense.participants:
-            result[p] = part
-    elif expense.mode == "percent":
-        for p in expense.participants:
-            result[p] = round(expense.amount * expense.weights.get(p, 0) / 100, 2)
-    elif expense.mode == "shares":
-        total_shares = sum(expense.weights.values())
-        for p in expense.participants:
-            result[p] = round(expense.amount * expense.weights.get(p, 0) / total_shares, 2)
-    return result
+def split_expense(expense: Expense) -> dict[str, float]:
+    strategy = get_strategy(expense.mode)
+    strategy.validate(expense)
+    return strategy.split(expense)
 
 
 def balances(expenses):
