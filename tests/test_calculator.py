@@ -36,3 +36,9 @@ def test_total_by_category():
     es = [Expense("a", 10.0, "x", ["x"], category="food"),
           Expense("b", 5.0, "x", ["x"], category="food")]
     assert total_by_category(es) == {"food": 15.0}
+
+
+def test_unknown_mode_rejected():
+    e = Expense("x", 10.0, "a", ["a"], mode="random")
+    with pytest.raises(ValueError):
+        split_expense(e)
