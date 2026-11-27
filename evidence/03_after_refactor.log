@@ -1,0 +1,17 @@
+$ python3 -m pytest -q
+..........                                                               [100%]
+10 passed in 0.03s
+[exit code: 0]
+
+$ ruff check .
+All checks passed!
+[exit code: 0]
+
+$ mypy expense_splitter
+Success: no issues found in 7 source files
+[exit code: 0]
+
+$ python3 -m build --outdir /tmp/dist1 .
+Successfully built expense_splitter-0.1.0.tar.gz and expense_splitter-0.1.0-py3-none-any.whl
+[exit code: 0]
+

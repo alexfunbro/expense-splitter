@@ -1,0 +1,29 @@
+$ PYTHONPATH=. python3 scripts/probe_risks.py
+R1 equal split 100/3: {'a': 33.33, 'b': 33.33, 'c': 33.33}
+R1 balances: {'a': 66.67, 'b': -33.33, 'c': -33.33} sum = 0.01
+R8 valid 0.1+64.1+35.8 rejected: percentages must add up to 100
+R11 percent weight for unknown name: {'a': 50.0, 'b': 0.0}
+R2 raw CSV:
+description,amount,payer,category
+"=HYPERLINK(""http://evil.example"",""click"")",10.0,a,other
+
+R4 corrupt JSON -> JSONDecodeError Expecting ',' delimiter: line 1 column 34 (char 33)
+R4b unknown key -> TypeError Expense.__init__() got an unexpected keyword argument 'note'
+
+$ python3 -m expense_splitter --file $T/e.json add refund -- -50 ali ali,dana
+added: refund
+[exit 0]
+$ python3 -m expense_splitter --file $T/e.json balance
+ali owes 25.00
+dana gets back 25.00
+$ python3 -m expense_splitter --file $T/e.json add zero 0 ali ali
+added: zero
+[exit 0]
+
+$ echo "[{\"description\": " > bad.json && python3 -m expense_splitter --file bad.json balance
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 2 column 1 (char 18)
+[exit 1]
+
+$ cat requirements.txt
+pytest

@@ -1,0 +1,2 @@
+R11 after diff: {'a': 100.0, 'b': 0.0}
+Diff review edge case -> ZeroDivisionError division by zero

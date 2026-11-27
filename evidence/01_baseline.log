@@ -1,0 +1,128 @@
+$ python3 -m pytest -q
+......                                                                   [100%]
+6 passed in 0.01s
+[exit code: 0]
+
+$ ruff check .
+All checks passed!
+[exit code: 0]
+
+$ mypy expense_splitter
+Success: no issues found in 6 source files
+[exit code: 0]
+
+$ python3 -m build --outdir /tmp/dist0 .
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=61
+* Getting build dependencies for sdist...
+running egg_info
+creating expense_splitter.egg-info
+writing expense_splitter.egg-info/PKG-INFO
+writing dependency_links to expense_splitter.egg-info/dependency_links.txt
+writing entry points to expense_splitter.egg-info/entry_points.txt
+writing top-level names to expense_splitter.egg-info/top_level.txt
+writing manifest file 'expense_splitter.egg-info/SOURCES.txt'
+reading manifest file 'expense_splitter.egg-info/SOURCES.txt'
+writing manifest file 'expense_splitter.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing expense_splitter.egg-info/PKG-INFO
+writing dependency_links to expense_splitter.egg-info/dependency_links.txt
+writing entry points to expense_splitter.egg-info/entry_points.txt
+writing top-level names to expense_splitter.egg-info/top_level.txt
+reading manifest file 'expense_splitter.egg-info/SOURCES.txt'
+writing manifest file 'expense_splitter.egg-info/SOURCES.txt'
+running check
+creating expense_splitter-0.1.0
+creating expense_splitter-0.1.0/expense_splitter
+creating expense_splitter-0.1.0/expense_splitter.egg-info
+creating expense_splitter-0.1.0/tests
+copying files to expense_splitter-0.1.0...
+copying README.md -> expense_splitter-0.1.0
+copying pyproject.toml -> expense_splitter-0.1.0
+copying expense_splitter/__init__.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter/__main__.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter/calculator.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter/cli.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter/models.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter/storage.py -> expense_splitter-0.1.0/expense_splitter
+copying expense_splitter.egg-info/PKG-INFO -> expense_splitter-0.1.0/expense_splitter.egg-info
+copying expense_splitter.egg-info/SOURCES.txt -> expense_splitter-0.1.0/expense_splitter.egg-info
+copying expense_splitter.egg-info/dependency_links.txt -> expense_splitter-0.1.0/expense_splitter.egg-info
+copying expense_splitter.egg-info/entry_points.txt -> expense_splitter-0.1.0/expense_splitter.egg-info
+copying expense_splitter.egg-info/top_level.txt -> expense_splitter-0.1.0/expense_splitter.egg-info
+copying tests/test_calculator.py -> expense_splitter-0.1.0/tests
+Writing expense_splitter-0.1.0/setup.cfg
+Creating tar archive
+removing 'expense_splitter-0.1.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=61
+* Getting build dependencies for wheel...
+running egg_info
+writing expense_splitter.egg-info/PKG-INFO
+writing dependency_links to expense_splitter.egg-info/dependency_links.txt
+writing entry points to expense_splitter.egg-info/entry_points.txt
+writing top-level names to expense_splitter.egg-info/top_level.txt
+reading manifest file 'expense_splitter.egg-info/SOURCES.txt'
+writing manifest file 'expense_splitter.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/expense_splitter
+copying expense_splitter/cli.py -> build/lib/expense_splitter
+copying expense_splitter/storage.py -> build/lib/expense_splitter
+copying expense_splitter/__init__.py -> build/lib/expense_splitter
+copying expense_splitter/__main__.py -> build/lib/expense_splitter
+copying expense_splitter/models.py -> build/lib/expense_splitter
+copying expense_splitter/calculator.py -> build/lib/expense_splitter
+running egg_info
+writing expense_splitter.egg-info/PKG-INFO
+writing dependency_links to expense_splitter.egg-info/dependency_links.txt
+writing entry points to expense_splitter.egg-info/entry_points.txt
+writing top-level names to expense_splitter.egg-info/top_level.txt
+reading manifest file 'expense_splitter.egg-info/SOURCES.txt'
+writing manifest file 'expense_splitter.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/expense_splitter
+copying build/lib/expense_splitter/cli.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+copying build/lib/expense_splitter/storage.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+copying build/lib/expense_splitter/__init__.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+copying build/lib/expense_splitter/__main__.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+copying build/lib/expense_splitter/models.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+copying build/lib/expense_splitter/calculator.py -> build/bdist.linux-x86_64/wheel/./expense_splitter
+running install_egg_info
+Copying expense_splitter.egg-info to build/bdist.linux-x86_64/wheel/./expense_splitter-0.1.0-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/expense_splitter-0.1.0.dist-info/WHEEL
+creating '/tmp/dist0/.tmp-e8pzgthz/expense_splitter-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'expense_splitter/__init__.py'
+adding 'expense_splitter/__main__.py'
+adding 'expense_splitter/calculator.py'
+adding 'expense_splitter/cli.py'
+adding 'expense_splitter/models.py'
+adding 'expense_splitter/storage.py'
+adding 'expense_splitter-0.1.0.dist-info/METADATA'
+adding 'expense_splitter-0.1.0.dist-info/WHEEL'
+adding 'expense_splitter-0.1.0.dist-info/entry_points.txt'
+adding 'expense_splitter-0.1.0.dist-info/top_level.txt'
+adding 'expense_splitter-0.1.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built expense_splitter-0.1.0.tar.gz and expense_splitter-0.1.0-py3-none-any.whl
+[exit code: 0]
+
+$ python3 main.py balance
+python3: can't open file '/home/claude/expense-splitter/main.py': [Errno 2] No such file or directory
+[exit code: 2]
+

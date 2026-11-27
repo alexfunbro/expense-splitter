@@ -1,0 +1,6 @@
+5:    if expense.mode == "equal":
+8:    elif expense.mode == "percent":
+11:    elif expense.mode == "shares":
+21:    if expense.mode == "equal":
+25:    elif expense.mode == "percent":
+28:    elif expense.mode == "shares":
